@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff7a18">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Winter Arc | Study Planner</title>
@@ -103,6 +105,14 @@ document.getElementById("goalInput").addEventListener("keydown",e=>{if(e.key==="
 document.getElementById("saveNotes").onclick=()=>{state.notes[selected]=document.getElementById("notes").value;save();document.getElementById("noteStatus").textContent="Notes saved."};
 document.getElementById("savePractice").onclick=()=>{state.practice[selected]={papers:+document.getElementById("papers").value,mcq:+document.getElementById("mcq").value,subject:document.getElementById("subject").value};save();document.getElementById("practiceStatus").textContent="Saved for "+selected+"."};
 render();
+</script>
+ 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("service-worker.js");
+  });
+}
 </script>
 </body>
 </html>
